@@ -45,6 +45,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.SmartEnum.Abbreviated" Version="11.0.1472" />
+        <PackageReference Include="Soenneker.SmartEnum.Abbreviated" Version="11.0.1474" />
     </ItemGroup>
 </Project>
