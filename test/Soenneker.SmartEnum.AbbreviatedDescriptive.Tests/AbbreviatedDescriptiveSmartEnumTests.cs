@@ -10,8 +10,14 @@ public class AbbreviatedDescriptiveSmartEnumTests : HostedUnitTest
     }
 
     [Test]
-    public void Default()
+    public async System.Threading.Tasks.Task RegisteredOptionsRespectNameOrder()
     {
-
+        var alpha = new TestOption("Alpha", 1, true);
+        var zulu = new TestOption("Zulu", 2, false);
+        TestOption.RegisterDescriptionOptions([alpha, zulu]);
+        zulu.Description = "Updated";
+        var descriptions = TestOption.GetAllDescriptions();
+        await Assert.That(descriptions[0]).IsEqualTo("Alpha");
+        await Assert.That(descriptions[1]).IsEqualTo("Updated");
     }
 }
