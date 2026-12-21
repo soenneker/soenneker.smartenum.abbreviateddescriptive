@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Runtime.InteropServices;
 using Soenneker.Extensions.Type;
 using Soenneker.SmartEnum.Abbreviated;
 
@@ -79,7 +80,7 @@ public abstract class AbbreviatedDescriptiveSmartEnum<[DynamicallyAccessedMember
     /// <exception cref="Exception">Thrown when the specified description is not found.</exception>
     public static TEnum FromDescription(string description)
     {
-        foreach (TEnum enumValue in _enumOptionsWithDescriptions.Value)
+        foreach (TEnum enumValue in CollectionsMarshal.AsSpan(_enumOptionsWithDescriptions.Value))
         {
             if (enumValue.Description == description)
                 return enumValue;
@@ -96,7 +97,7 @@ public abstract class AbbreviatedDescriptiveSmartEnum<[DynamicallyAccessedMember
     {
         List<TEnum> options = _enumOptionsWithDescriptions.Value;
         var descriptions = new List<string>(options.Count);
-        foreach (TEnum option in options)
+        foreach (TEnum option in CollectionsMarshal.AsSpan(options))
             descriptions.Add(option.Description);
         return descriptions;
     }
